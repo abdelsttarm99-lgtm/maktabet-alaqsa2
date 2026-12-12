@@ -283,8 +283,16 @@ function parseFirebaseConfig(text){
   });
   return (cfg.apiKey&&cfg.projectId)?cfg:null;
 }
+const DEFAULT_CONFIG={
+  apiKey:"AIzaSyB1zHkRek2YZkClPMZ7Cf0enb5p1P1mXuE",
+  authDomain:"maktabat-al-aqsa.firebaseapp.com",
+  projectId:"maktabat-al-aqsa",
+  storageBucket:"maktabat-al-aqsa.firebasestorage.app",
+  messagingSenderId:"1019953338643",
+  appId:"1:1019953338643:web:5aea621bdb556ae165a2e6"
+};
 function getStoredConfig(){
-  try{const raw=localStorage.getItem(LS_CONFIG);return raw?JSON.parse(raw):null;}catch(e){return null;}
+  try{const raw=localStorage.getItem(LS_CONFIG);return raw?JSON.parse(raw):DEFAULT_CONFIG;}catch(e){return DEFAULT_CONFIG;}
 }
 function initFirebase(cfg){
   if(typeof firebase==='undefined')throw new Error('مكتبة Firebase لم تُحمّل — تأكد من الاتصال بالإنترنت');
